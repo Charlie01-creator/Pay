@@ -77,6 +77,6 @@ module.exports = async function handler(req, res) {
     res.json({ link: order.redirect_url });
   } catch (e) {
     console.error("pay", e.message);
-    res.status(502).json({ paid: false, error: "Something went wrong. Please try again." });
+        res.status(502).json({ paid: false, error: "Debug: " + e.message + " " + (e.cause?.code || "") });
   }
 };
