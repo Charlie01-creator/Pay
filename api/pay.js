@@ -36,8 +36,9 @@ async function settle(tracking, ref) {
 }
 
 module.exports = async function handler(req, res) {
-  if (!env.PESAPAL_CONSUMER_KEY || !env.PESAPAL_CONSUMER_SECRET || !env.SUPABASE_URL || !env.SUPABASE_SECRET_KEY)
-    return res.status(503).json({ error: "The shop is not set up yet." });
+    const missing = ["SUPABASE_URL", "SUPABASE_SECRET_KEY", "PESAPAL_CONSUMER_KEY", "PESAPAL_CONSUMER_SECRET"].filter((n) => !env[n]);
+  if (missing.length)
+    return res.status(503).json({ error: "Missing in Vercel: " + missing.join(", ") });
   try {
     const q = req.query || {};
     if (q.OrderNotificationType) { // Pesapal's notification (IPN)
